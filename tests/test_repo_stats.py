@@ -70,3 +70,7 @@ def test_http_errors_are_explained(code, headers, message):
         raise urllib.error.HTTPError("u", code, "m", headers, io.BytesIO())
     with pytest.raises(ApiError, match=message):
         get("/x", boom)
+
+
+def test_ssh_url_remotes():
+    assert parse_slug("ssh://git@github.com/pallets/flask.git") == "pallets/flask"
