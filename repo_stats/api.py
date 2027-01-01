@@ -17,7 +17,7 @@ class ApiError(Exception):
 
 def parse_slug(text: str) -> str:
     """Accept owner/name, a web address or a git remote."""
-    m = re.fullmatch(r"(?:https?://github\.com/|git@github\.com:)?([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/.*)?", text.strip())
+    m = re.fullmatch(r"(?:https?://github\.com/|git@github\.com:|ssh://git@github\.com/)?([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/.*)?", text.strip())
     if not m:
         raise ApiError(f"'{text}' does not look like owner/name")
     return f"{m.group(1)}/{m.group(2)}"
